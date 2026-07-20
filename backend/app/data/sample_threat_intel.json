@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "title": "VOLT TYPHOON-style pre-positioning campaign targeting energy sector OT networks",
+    "source": "SentinelAI Threat Research",
+    "content": "A state-linked threat cluster has been observed pre-positioning within operational technology networks of electric utilities and water treatment facilities. The group relies on living-off-the-land techniques, abusing legitimate administrative tools rather than deploying custom malware, making detection via signature-based tools difficult. Initial access is frequently gained through internet-facing edge devices with unpatched remote-code-execution vulnerabilities. Once inside, the actor conducts extended reconnaissance, mapping PLC and SCADA assets over engineering protocols such as Modbus and DNP3 before establishing persistence. Defenders should prioritize monitoring for unusual engineering-workstation logins outside maintenance windows and unexpected Modbus write commands to PLCs.",
+    "tags": ["ICS", "nation-state", "living-off-the-land", "energy-sector"]
+  },
+  {
+    "id": 2,
+    "title": "Ransomware operators increasingly pivoting from IT to OT environments",
+    "source": "SentinelAI Threat Research",
+    "content": "Multiple ransomware affiliates have expanded operations beyond enterprise IT into adjacent OT networks in manufacturing and utilities, either to increase leverage during extortion or as a secondary objective after IT encryption. Common entry points include exposed RDP services, exploited VPN gateways, and phishing against engineering staff with elevated access. Lateral movement into OT segments typically occurs via poorly segmented jump hosts bridging corporate Active Directory domains with control-system networks. Organizations should enforce strict network segmentation between IT and OT, disable direct RDP exposure, and apply multi-factor authentication on all jump hosts.",
+    "tags": ["ransomware", "OT", "segmentation", "manufacturing"]
+  },
+  {
+    "id": 3,
+    "title": "Modbus and DNP3 protocol abuse for unauthorized command injection",
+    "source": "SentinelAI Threat Research",
+    "content": "Because Modbus and DNP3 were designed without native authentication, any host with network reachability to a PLC or RTU over these protocols can issue write commands to change setpoints or manipulate control logic. Attackers who reach these networks - often via exposed engineering workstations or compromised jump hosts - can send unauthorized command messages that alter physical process behavior without triggering traditional IT security alerts. Deploying protocol-aware intrusion detection that flags anomalous write function codes, combined with strict allow-listing of which hosts may communicate with PLCs, substantially reduces this risk.",
+    "tags": ["modbus", "dnp3", "protocol-abuse", "ICS"]
+  },
+  {
+    "id": 4,
+    "title": "Insider and credential-misuse patterns in critical infrastructure environments",
+    "source": "SentinelAI Threat Research",
+    "content": "Valid-account abuse remains one of the most common initial access techniques against critical infrastructure operators, whether through insider misuse, credential theft, or vendor/contractor account compromise. Indicators include logins from unusual geographic locations, access outside scheduled maintenance windows, and use of shared service accounts from multiple simultaneous sessions. Behavioral baselining of account activity, combined with just-in-time privileged access, meaningfully reduces the blast radius of a single compromised credential.",
+    "tags": ["insider-threat", "credentials", "access-control"]
+  },
+  {
+    "id": 5,
+    "title": "Log4Shell and legacy unpatched vulnerabilities remain a top OT-adjacent exposure",
+    "source": "SentinelAI Threat Research",
+    "content": "Despite being publicly disclosed years ago, vulnerabilities like Log4Shell continue to be actively exploited against critical infrastructure operators because patch cycles in OT-adjacent historian, file, and engineering servers lag significantly behind enterprise IT. These systems frequently run legacy Java-based components that are difficult to patch without vendor validation, creating a persistent high-severity exposure window. Compensating controls such as network segmentation, WAF rules for known exploit patterns, and virtual patching are recommended where immediate patching is infeasible.",
+    "tags": ["log4shell", "patch-management", "legacy-systems"]
+  },
+  {
+    "id": 6,
+    "title": "Denial of control and denial of view attacks against SCADA HMIs",
+    "source": "SentinelAI Threat Research",
+    "content": "A recurring impact objective observed in ICS-targeted intrusions is denying operators visibility or control over the process - either by flooding HMI communication channels, corrupting displayed telemetry, or blocking command messages between the SCADA server and field devices. These attacks do not need to modify the physical process directly; disorienting operators during a critical window can itself cause unsafe conditions. Redundant out-of-band monitoring and physical safety interlocks that do not depend on the primary SCADA channel are critical mitigations.",
+    "tags": ["denial-of-view", "denial-of-control", "SCADA", "HMI"]
+  },
+  {
+    "id": 7,
+    "title": "Firmware-level persistence techniques against PLCs and RTUs",
+    "source": "SentinelAI Threat Research",
+    "content": "Advanced threat actors have demonstrated the ability to modify PLC and RTU firmware directly, achieving persistence that survives configuration resets and is invisible to traditional endpoint security tooling designed for IT systems. This technique requires substantial reconnaissance to identify device models and firmware versions, typically gathered during earlier discovery phases. Cryptographic firmware signing, where supported by the device vendor, combined with periodic firmware-hash verification against known-good baselines, is the primary defense.",
+    "tags": ["firmware", "persistence", "PLC", "RTU"]
+  },
+  {
+    "id": 8,
+    "title": "Best practices for OT incident containment without disrupting physical processes",
+    "source": "SentinelAI Threat Research",
+    "content": "Unlike IT incident response, containment actions in OT environments must account for the physical consequences of isolating a device - abruptly disconnecting a PLC mid-process can itself cause an unsafe shutdown. Recommended practice is to coordinate containment (blocking source IPs, isolating compromised jump hosts, disabling compromised accounts) at the network and IT-adjacent layer first, while engaging operations personnel before taking any action that could affect a PLC, RTU, or safety instrumented system directly. Automated response playbooks for OT should always include a human-in-the-loop checkpoint before any action that touches Level-0/Level-1 devices.",
+    "tags": ["incident-response", "OT-safety", "playbooks"]
+  }
+]

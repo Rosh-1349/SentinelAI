@@ -1,0 +1,14 @@
+[
+  {"asset_id": "PLC-101", "name": "Turbine Control PLC", "asset_type": "PLC", "zone": "Level-1-Control", "criticality": 0.95, "ip_address": "10.10.1.11", "connects_to": ["HMI-201", "SCADA-301"]},
+  {"asset_id": "PLC-102", "name": "Pump Station PLC", "asset_type": "PLC", "zone": "Level-1-Control", "criticality": 0.85, "ip_address": "10.10.1.12", "connects_to": ["HMI-201"]},
+  {"asset_id": "PLC-103", "name": "Valve Controller PLC", "asset_type": "PLC", "zone": "Level-1-Control", "criticality": 0.8, "ip_address": "10.10.1.13", "connects_to": ["HMI-202"]},
+  {"asset_id": "HMI-201", "name": "Control Room HMI North", "asset_type": "HMI", "zone": "Level-2-Supervisory", "criticality": 0.75, "ip_address": "10.10.2.21", "connects_to": ["SCADA-301"]},
+  {"asset_id": "HMI-202", "name": "Control Room HMI South", "asset_type": "HMI", "zone": "Level-2-Supervisory", "criticality": 0.7, "ip_address": "10.10.2.22", "connects_to": ["SCADA-301"]},
+  {"asset_id": "SCADA-301", "name": "Primary SCADA Server", "asset_type": "SCADA", "zone": "Level-2-Supervisory", "criticality": 0.9, "ip_address": "10.10.2.31", "connects_to": ["HIST-401", "JUMP-501"]},
+  {"asset_id": "HIST-401", "name": "Process Historian", "asset_type": "Server", "zone": "Level-3-Operations", "criticality": 0.6, "ip_address": "10.10.3.41", "connects_to": ["FILE-402"]},
+  {"asset_id": "FILE-402", "name": "Engineering File Server", "asset_type": "Server", "zone": "Level-3-Operations", "criticality": 0.55, "ip_address": "10.10.3.42", "connects_to": ["JUMP-501"]},
+  {"asset_id": "JUMP-501", "name": "IT/OT Jump Host", "asset_type": "Server", "zone": "DMZ", "criticality": 0.65, "ip_address": "10.10.4.51", "connects_to": ["CORP-601"]},
+  {"asset_id": "CORP-601", "name": "Corporate Domain Controller", "asset_type": "Server", "zone": "Level-4-Enterprise", "criticality": 0.7, "ip_address": "10.10.5.61", "connects_to": ["WS-701", "WS-702"]},
+  {"asset_id": "WS-701", "name": "Engineer Workstation A", "asset_type": "Workstation", "zone": "Level-4-Enterprise", "criticality": 0.4, "ip_address": "10.10.5.71", "connects_to": []},
+  {"asset_id": "WS-702", "name": "Engineer Workstation B", "asset_type": "Workstation", "zone": "Level-4-Enterprise", "criticality": 0.35, "ip_address": "10.10.5.72", "connects_to": []}
+]
